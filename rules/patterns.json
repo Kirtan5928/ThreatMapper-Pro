@@ -1,0 +1,502 @@
+[
+  {
+    "id": "R001",
+    "pattern": "powershell.*-enc",
+    "technique": "T1059.001",
+    "technique_name": "PowerShell",
+    "tactic": "Execution",
+    "confidence": 0.85,
+    "description": "PowerShell encoded command — obfuscation technique",
+    "remediation": "Enable PowerShell script block logging. Restrict execution policy."
+  },
+  {
+    "id": "R002",
+    "pattern": "powershell.*(bypass|hidden|nop|noprofile|windowstyle\\s+hidden)",
+    "technique": "T1059.001",
+    "technique_name": "PowerShell",
+    "tactic": "Execution",
+    "confidence": 0.82,
+    "description": "PowerShell evasion flags — hidden window or bypass execution policy",
+    "remediation": "Monitor for powershell.exe with suspicious flags via Sysmon Event ID 1."
+  },
+  {
+    "id": "R003",
+    "pattern": "iex\\s*\\(|invoke-expression",
+    "technique": "T1059.001",
+    "technique_name": "PowerShell",
+    "tactic": "Execution",
+    "confidence": 0.80,
+    "description": "IEX / Invoke-Expression — common fileless execution technique",
+    "remediation": "Block IEX via Constrained Language Mode. Enable AMSI."
+  },
+  {
+    "id": "R004",
+    "pattern": "mimikatz|sekurlsa|lsadump|kerberos::ptt",
+    "technique": "T1003.001",
+    "technique_name": "LSASS Memory Dump",
+    "tactic": "Credential Access",
+    "confidence": 0.95,
+    "description": "Mimikatz or sekurlsa — credential dumping from LSASS",
+    "remediation": "Enable Credential Guard. Block debug privilege for non-admins."
+  },
+  {
+    "id": "R005",
+    "pattern": "procdump.*lsass|lsass.*procdump",
+    "technique": "T1003.001",
+    "technique_name": "LSASS Memory Dump",
+    "tactic": "Credential Access",
+    "confidence": 0.92,
+    "description": "ProcDump targeting lsass.exe — memory dump for credential extraction",
+    "remediation": "Enable PPL for LSASS. Alert on procdump.exe execution."
+  },
+  {
+    "id": "R006",
+    "pattern": "comsvcs.dll.*minidump|minidump.*lsass",
+    "technique": "T1003.001",
+    "technique_name": "LSASS Memory Dump",
+    "tactic": "Credential Access",
+    "confidence": 0.93,
+    "description": "comsvcs.dll MiniDump — native LSASS dump without Mimikatz",
+    "remediation": "Monitor rundll32.exe calls to comsvcs.dll. Block via AppLocker."
+  },
+  {
+    "id": "R007",
+    "pattern": "eventid.*4625|event.*id.*4625|failed login|authentication failure|logon failure",
+    "technique": "T1110.001",
+    "technique_name": "Password Spraying",
+    "tactic": "Credential Access",
+    "confidence": 0.65,
+    "description": "Authentication failure — possible brute force or spray",
+    "remediation": "Enable account lockout policy. Alert on >5 failures in 60s."
+  },
+  {
+    "id": "R008",
+    "pattern": "brute.?force|spray|multiple failed|\\d{2,}\\s*failed\\s*(attempt|login)",
+    "technique": "T1110.001",
+    "technique_name": "Password Spraying",
+    "tactic": "Credential Access",
+    "confidence": 0.80,
+    "description": "Brute force / spray pattern detected in log",
+    "remediation": "Deploy MFA. Rate-limit auth endpoints. Block source IP."
+  },
+  {
+    "id": "R009",
+    "pattern": "hkcu\\\\software\\\\microsoft\\\\windows\\\\currentversion\\\\run|hklm.*currentversion.*run",
+    "technique": "T1547.001",
+    "technique_name": "Registry Run Keys",
+    "tactic": "Persistence",
+    "confidence": 0.88,
+    "description": "Registry Run key modification — persistence via autorun",
+    "remediation": "Monitor registry changes via Sysmon Event ID 13. Audit Run keys."
+  },
+  {
+    "id": "R010",
+    "pattern": "reg\\.exe.*add.*run|autorun.*entry.*created",
+    "technique": "T1547.001",
+    "technique_name": "Registry Run Keys",
+    "tactic": "Persistence",
+    "confidence": 0.85,
+    "description": "reg.exe adding Run key — persistence mechanism",
+    "remediation": "Restrict reg.exe usage via AppLocker. Alert on Run key writes."
+  },
+  {
+    "id": "R011",
+    "pattern": "schtasks.*(create|/create)|eventid.*4698|scheduled task created",
+    "technique": "T1053.005",
+    "technique_name": "Scheduled Task",
+    "tactic": "Persistence",
+    "confidence": 0.82,
+    "description": "Scheduled task creation — common persistence and execution technique",
+    "remediation": "Audit scheduled tasks via Event ID 4698. Restrict schtasks for non-admins."
+  },
+  {
+    "id": "R012",
+    "pattern": "certutil.*(urlcache|decode|-f\\s+http)|certutil.*download",
+    "technique": "T1105",
+    "technique_name": "Ingress Tool Transfer",
+    "tactic": "Command and Control",
+    "confidence": 0.90,
+    "description": "certutil used to download payload — LOLBin abuse",
+    "remediation": "Block certutil network access via firewall. Monitor outbound from certutil.exe."
+  },
+  {
+    "id": "R013",
+    "pattern": "bitsadmin.*/transfer|bits.*download",
+    "technique": "T1105",
+    "technique_name": "Ingress Tool Transfer",
+    "tactic": "Command and Control",
+    "confidence": 0.85,
+    "description": "BITSAdmin used for file transfer — LOLBin abuse",
+    "remediation": "Monitor BITS jobs via Event ID 59-61. Restrict bitsadmin.exe."
+  },
+  {
+    "id": "R014",
+    "pattern": "invoke-webrequest|wget.*http|curl.*-o\\s",
+    "technique": "T1105",
+    "technique_name": "Ingress Tool Transfer",
+    "tactic": "Command and Control",
+    "confidence": 0.78,
+    "description": "Web download via PowerShell/wget/curl — staging payload",
+    "remediation": "Proxy all outbound HTTP. Alert on PowerShell making outbound connections."
+  },
+  {
+    "id": "R015",
+    "pattern": "beacon|c2.*beacon|cobalt.?strike|cobaltstrike",
+    "technique": "T1071.001",
+    "technique_name": "Web Protocols C2",
+    "tactic": "Command and Control",
+    "confidence": 0.93,
+    "description": "Cobalt Strike beacon indicator detected",
+    "remediation": "Block known CS watermarks. Deploy NDR to detect beacon sleep patterns."
+  },
+  {
+    "id": "R016",
+    "pattern": "regular.interval.*request|beacon.*interval|every\\s+\\d+s.*request",
+    "technique": "T1071.001",
+    "technique_name": "Web Protocols C2",
+    "tactic": "Command and Control",
+    "confidence": 0.80,
+    "description": "Regular interval beaconing pattern — C2 keep-alive",
+    "remediation": "Deploy JA3/JA3S fingerprinting. Alert on periodic outbound connections."
+  },
+  {
+    "id": "R017",
+    "pattern": "vssadmin.*delete.*shadows|delete.*shadowcopy|shadowcopy.*delete",
+    "technique": "T1490",
+    "technique_name": "Inhibit System Recovery",
+    "tactic": "Impact",
+    "confidence": 0.95,
+    "description": "Shadow copy deletion — ransomware pre-encryption step",
+    "remediation": "Alert immediately on vssadmin delete shadows. Isolate host."
+  },
+  {
+    "id": "R018",
+    "pattern": "bcdedit.*(recoveryenabled|safeboot)|bootcfg",
+    "technique": "T1490",
+    "technique_name": "Inhibit System Recovery",
+    "tactic": "Impact",
+    "confidence": 0.90,
+    "description": "bcdedit disabling recovery — ransomware hardening step",
+    "remediation": "Block bcdedit execution for non-admins. Alert on recovery mode changes."
+  },
+  {
+    "id": "R019",
+    "pattern": "\\.locked|\\.encrypted|readme.*decrypt|your files.*encrypted",
+    "technique": "T1486",
+    "technique_name": "Data Encrypted for Impact",
+    "tactic": "Impact",
+    "confidence": 0.92,
+    "description": "Ransomware file extension or ransom note indicator",
+    "remediation": "Isolate host immediately. Restore from offline backup."
+  },
+  {
+    "id": "R020",
+    "pattern": "mass.*file.*rename|\\d{3,}\\s*files.*encrypt",
+    "technique": "T1486",
+    "technique_name": "Data Encrypted for Impact",
+    "tactic": "Impact",
+    "confidence": 0.88,
+    "description": "Mass file rename/encrypt — ransomware activity",
+    "remediation": "Deploy honeypot files. Alert on bulk file renames. Enable VSS."
+  },
+  {
+    "id": "R021",
+    "pattern": "systeminfo|ipconfig.*all|hostname.*ipconfig",
+    "technique": "T1082",
+    "technique_name": "System Information Discovery",
+    "tactic": "Discovery",
+    "confidence": 0.60,
+    "description": "System enumeration commands — common post-exploitation recon",
+    "remediation": "Baseline normal admin activity. Alert on these from non-admin accounts."
+  },
+  {
+    "id": "R022",
+    "pattern": "whoami.*(all|priv|groups)|whoami\\s*/",
+    "technique": "T1082",
+    "technique_name": "System Information Discovery",
+    "tactic": "Discovery",
+    "confidence": 0.65,
+    "description": "whoami with privilege flags — attacker checking access level",
+    "remediation": "Alert on whoami /priv or /all outside approved admin scripts."
+  },
+  {
+    "id": "R023",
+    "pattern": "eventid.*4624.*type.*10|rdp.*login|mstsc\\.exe|remote.*interactive.*logon",
+    "technique": "T1021.001",
+    "technique_name": "Remote Desktop Protocol",
+    "tactic": "Lateral Movement",
+    "confidence": 0.75,
+    "description": "RDP lateral movement — remote interactive logon",
+    "remediation": "Restrict RDP to jump hosts. Enable NLA. Monitor Event ID 4624 Type 10."
+  },
+  {
+    "id": "R024",
+    "pattern": "unusual.*rdp|off.?hours.*rdp|external.*rdp|rdp.*external",
+    "technique": "T1021.001",
+    "technique_name": "Remote Desktop Protocol",
+    "tactic": "Lateral Movement",
+    "confidence": 0.82,
+    "description": "Anomalous RDP — off-hours or external source",
+    "remediation": "Geo-block RDP. Alert on logins outside business hours."
+  },
+  {
+    "id": "R025",
+    "pattern": "virtualAllocEx|writeProcessMemory|createRemoteThread",
+    "technique": "T1055",
+    "technique_name": "Process Injection",
+    "tactic": "Privilege Escalation",
+    "confidence": 0.90,
+    "description": "Process injection API calls — shellcode injection technique",
+    "remediation": "Enable kernel callback monitoring. Deploy EDR with injection detection."
+  },
+  {
+    "id": "R026",
+    "pattern": "dll.*inject|process.*hollow|hollowing",
+    "technique": "T1055",
+    "technique_name": "Process Injection",
+    "tactic": "Privilege Escalation",
+    "confidence": 0.88,
+    "description": "DLL injection or process hollowing detected",
+    "remediation": "Monitor for anomalous parent-child process relationships via Sysmon."
+  },
+  {
+    "id": "R027",
+    "pattern": "large.*outbound|exfil|\\d{3,}mb.*upload|upload.*\\d{3,}mb",
+    "technique": "T1041",
+    "technique_name": "Exfiltration Over C2",
+    "tactic": "Exfiltration",
+    "confidence": 0.82,
+    "description": "Large outbound data transfer — possible exfiltration",
+    "remediation": "Set DLP thresholds. Alert on outbound transfers >100MB to unknown IPs."
+  },
+  {
+    "id": "R028",
+    "pattern": "dns.*exfil|long.*subdomain|base64.*dns",
+    "technique": "T1048.003",
+    "technique_name": "DNS Exfiltration",
+    "tactic": "Exfiltration",
+    "confidence": 0.85,
+    "description": "DNS exfiltration pattern — data encoded in DNS queries",
+    "remediation": "Deploy DNS monitoring. Alert on unusually long subdomains."
+  },
+  {
+    "id": "R029",
+    "pattern": "net user.*\\/add|useradd|new.*user.*created|eventid.*4720",
+    "technique": "T1136.001",
+    "technique_name": "Local Account Creation",
+    "tactic": "Persistence",
+    "confidence": 0.85,
+    "description": "New local user account creation — backdoor account",
+    "remediation": "Alert on Event ID 4720. Audit local account creation."
+  },
+  {
+    "id": "R030",
+    "pattern": "net localgroup.*administrators.*\\/add|added.*admin.*group",
+    "technique": "T1136.001",
+    "technique_name": "Local Account Creation",
+    "tactic": "Persistence",
+    "confidence": 0.88,
+    "description": "Account added to administrators group — privilege escalation via account",
+    "remediation": "Alert on Event ID 4732. Review admin group membership changes."
+  },
+  {
+    "id": "R031",
+    "pattern": "wevtutil.*(cl|clear)|clear-eventlog|eventlog.*clear",
+    "technique": "T1070.001",
+    "technique_name": "Clear Windows Event Logs",
+    "tactic": "Defense Evasion",
+    "confidence": 0.92,
+    "description": "Event log clearing — attacker covering tracks",
+    "remediation": "Forward logs to SIEM in real time. Alert on Event ID 1102."
+  },
+  {
+    "id": "R032",
+    "pattern": "eventid.*1102|audit.*log.*cleared",
+    "technique": "T1070.001",
+    "technique_name": "Clear Windows Event Logs",
+    "tactic": "Defense Evasion",
+    "confidence": 0.95,
+    "description": "Event ID 1102 — Security audit log cleared",
+    "remediation": "Treat as high-priority incident. Correlate with recent activity."
+  },
+  {
+    "id": "R033",
+    "pattern": "macro.*execut|winword.*cmd|excel.*powershell|office.*spawn",
+    "technique": "T1566.001",
+    "technique_name": "Spearphishing Attachment",
+    "tactic": "Initial Access",
+    "confidence": 0.88,
+    "description": "Office macro execution — phishing attachment initial access",
+    "remediation": "Disable macros via Group Policy. Enable Attack Surface Reduction rules."
+  },
+  {
+    "id": "R034",
+    "pattern": "\\.docm|\\.xlsm|\\.iso.*open|attachment.*open",
+    "technique": "T1566.001",
+    "technique_name": "Spearphishing Attachment",
+    "tactic": "Initial Access",
+    "confidence": 0.75,
+    "description": "Macro-enabled Office file or ISO opened — phishing vector",
+    "remediation": "Block .docm/.xlsm via mail gateway. Mount ISO monitoring."
+  },
+  {
+    "id": "R035",
+    "pattern": "nmap|masscan|port.*scan|scan.*port",
+    "technique": "T1595.001",
+    "technique_name": "Active Scanning",
+    "tactic": "Reconnaissance",
+    "confidence": 0.78,
+    "description": "Port scanning activity detected",
+    "remediation": "Block scanning source IP. Alert on sequential port connections."
+  },
+  {
+    "id": "R036",
+    "pattern": "theharvester|maltego|recon-ng|shodan",
+    "technique": "T1589",
+    "technique_name": "Gather Victim Identity Info",
+    "tactic": "Reconnaissance",
+    "confidence": 0.80,
+    "description": "OSINT reconnaissance tool detected",
+    "remediation": "Monitor for recon tool binaries. Audit external-facing exposure."
+  },
+  {
+    "id": "R037",
+    "pattern": "wmic.*(process|shadowcopy|os\\s+get)|wmic.*call.*create",
+    "technique": "T1047",
+    "technique_name": "Windows Management Instrumentation",
+    "tactic": "Execution",
+    "confidence": 0.82,
+    "description": "WMIC used for process creation or system query — execution/evasion",
+    "remediation": "Restrict WMIC via AppLocker. Monitor Event ID 4688 for wmic.exe."
+  },
+  {
+    "id": "R038",
+    "pattern": "psexec|paexec|smbexec|wmiexec",
+    "technique": "T1021.002",
+    "technique_name": "SMB/Windows Admin Shares",
+    "tactic": "Lateral Movement",
+    "confidence": 0.90,
+    "description": "PsExec or SMB lateral movement tool detected",
+    "remediation": "Block PsExec via AppLocker. Monitor Event ID 7045 for service installs."
+  },
+  {
+    "id": "R039",
+    "pattern": "pass.{0,5}the.{0,5}hash|ntlm.*relay|\\bpth\\b|impacket.*responder|responder\\.py",
+    "technique": "T1550.002",
+    "technique_name": "Pass the Hash",
+    "tactic": "Lateral Movement",
+    "confidence": 0.90,
+    "description": "Pass-the-Hash or NTLM relay attack detected",
+    "remediation": "Enable Protected Users group. Deploy SMB signing. Block NTLM where possible."
+  },
+  {
+    "id": "R040",
+    "pattern": "arp.*spoof|arp.*poison|man.in.the.middle|mitm",
+    "technique": "T1557",
+    "technique_name": "Adversary-in-the-Middle",
+    "tactic": "Credential Access",
+    "confidence": 0.85,
+    "description": "ARP spoofing or MITM attack detected",
+    "remediation": "Enable Dynamic ARP Inspection on switches. Deploy 802.1X."
+  },
+  {
+    "id": "R041",
+    "pattern": "reg.*save.*sam|sam.*dump|ntds\\.dit",
+    "technique": "T1003.002",
+    "technique_name": "SAM Database Dump",
+    "tactic": "Credential Access",
+    "confidence": 0.93,
+    "description": "SAM database or NTDS.dit access — credential harvesting",
+    "remediation": "Restrict access to NTDS.dit. Alert on reg save HKLM\\SAM."
+  },
+  {
+    "id": "R042",
+    "pattern": "netsh.*firewall.*disable|netsh.*advfirewall.*off|firewall.*disabled",
+    "technique": "T1562.004",
+    "technique_name": "Disable Firewall",
+    "tactic": "Defense Evasion",
+    "confidence": 0.92,
+    "description": "Windows Firewall disabled — defense evasion",
+    "remediation": "Alert on firewall state changes via Event ID 2003. Re-enable via GPO."
+  },
+  {
+    "id": "R043",
+    "pattern": "set.*mppreference.*disable|disable.*defender|tamper.*protection.*off",
+    "technique": "T1562.001",
+    "technique_name": "Disable Security Tools",
+    "tactic": "Defense Evasion",
+    "confidence": 0.93,
+    "description": "Windows Defender or AV disabled — security tool tampering",
+    "remediation": "Protect Defender settings with Tamper Protection. Alert on AV state changes."
+  },
+  {
+    "id": "R044",
+    "pattern": "icacls.*grant|takeown|cacls.*everyone",
+    "technique": "T1222",
+    "technique_name": "File Permission Modification",
+    "tactic": "Defense Evasion",
+    "confidence": 0.78,
+    "description": "File permission modification — attacker granting access to restricted files",
+    "remediation": "Monitor icacls/takeown via Sysmon. Alert on permission changes to system dirs."
+  },
+  {
+    "id": "R045",
+    "pattern": "at\\.exe|at\\s+\\d{2}:\\d{2}|schtasks.*/ru.*system",
+    "technique": "T1053.002",
+    "technique_name": "AT Scheduled Task",
+    "tactic": "Persistence",
+    "confidence": 0.80,
+    "description": "AT command or SYSTEM-level scheduled task — privilege abuse",
+    "remediation": "Disable AT command scheduler. Alert on schtasks /ru SYSTEM by non-admins."
+  },
+  {
+    "id": "R046",
+    "pattern": "keylog|keystroke.*capture|hook.*keyboard",
+    "technique": "T1056.001",
+    "technique_name": "Keylogging",
+    "tactic": "Collection",
+    "confidence": 0.88,
+    "description": "Keylogger activity detected",
+    "remediation": "Deploy EDR with API hooking detection. Audit SetWindowsHookEx calls."
+  },
+  {
+    "id": "R047",
+    "pattern": "screenshot|screen.*capture|bitblt|printwindow",
+    "technique": "T1113",
+    "technique_name": "Screen Capture",
+    "tactic": "Collection",
+    "confidence": 0.75,
+    "description": "Screen capture activity — collection phase",
+    "remediation": "Monitor for BitBlt/PrintWindow API calls outside approved apps."
+  },
+  {
+    "id": "R048",
+    "pattern": "\\$env:appdata|appdata.*roaming.*exec|temp.*exec|public.*exec",
+    "technique": "T1036",
+    "technique_name": "Masquerading",
+    "tactic": "Defense Evasion",
+    "confidence": 0.72,
+    "description": "Execution from user-writable directories — masquerading or dropper",
+    "remediation": "Block execution from AppData/Temp via AppLocker or SRP."
+  },
+  {
+    "id": "R049",
+    "pattern": "netstat|net\\s+view|net\\s+session|arp\\s+-a",
+    "technique": "T1049",
+    "technique_name": "System Network Connections Discovery",
+    "tactic": "Discovery",
+    "confidence": 0.60,
+    "description": "Network discovery commands — post-exploitation enumeration",
+    "remediation": "Baseline admin usage. Alert on these from user accounts."
+  },
+  {
+    "id": "R050",
+    "pattern": "tasklist|get-process|ps\\s+aux|process.*list",
+    "technique": "T1057",
+    "technique_name": "Process Discovery",
+    "tactic": "Discovery",
+    "confidence": 0.58,
+    "description": "Process enumeration — attacker mapping running processes",
+    "remediation": "Alert on process discovery commands from non-admin users."
+  }
+]

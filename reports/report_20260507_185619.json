@@ -1,0 +1,943 @@
+{
+  "generated_at": "2026-05-07T18:56:19.643712",
+  "total_logs": 50,
+  "malicious": 30,
+  "benign": 20,
+  "detections": [
+    {
+      "log_line": "2026-05-07T10:00:00Z | SEVERITY=WARNING | SRC=10.0.0.12 | DST=185.220.101.4 | SOURCE=AUTH | EVENT=\"Multiple failed login attempts detected\" | MITRE_ATT&CK=\"T1110 - Brute Force\"",
+      "technique_id": "T1110.001",
+      "technique_name": "Password Spraying",
+      "tactic": "Credential Access",
+      "confidence": 0.8,
+      "source": "regex",
+      "description": "Brute force / spray pattern detected in log",
+      "remediation": "Deploy MFA. Rate-limit auth endpoints. Block source IP.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1110/001/",
+      "all_regex_hits": [
+        {
+          "rule_id": "R007",
+          "technique": "T1110.001",
+          "technique_name": "Password Spraying",
+          "tactic": "Credential Access",
+          "confidence": 0.65,
+          "description": "Authentication failure \u00e2\u20ac\u201d possible brute force or spray",
+          "remediation": "Enable account lockout policy. Alert on >5 failures in 60s."
+        },
+        {
+          "rule_id": "R008",
+          "technique": "T1110.001",
+          "technique_name": "Password Spraying",
+          "tactic": "Credential Access",
+          "confidence": 0.8,
+          "description": "Brute force / spray pattern detected in log",
+          "remediation": "Deploy MFA. Rate-limit auth endpoints. Block source IP."
+        }
+      ],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:01:21Z | SEVERITY=ALERT | SRC=10.0.0.5 | DST=103.56.22.18 | SOURCE=PROCESS | EVENT=\"Encoded PowerShell command detected\" | MITRE_ATT&CK=\"T1059.001 - PowerShell\"",
+      "technique_id": "BENIGN",
+      "technique_name": "Benign Activity",
+      "tactic": "None",
+      "confidence": 0.3046,
+      "source": "ml",
+      "description": "No malicious technique detected.",
+      "remediation": "",
+      "is_malicious": false,
+      "mitre_url": "",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:02:06Z | SEVERITY=ALERT | SRC=10.0.0.5 | DST=103.56.22.18 | SOURCE=REGISTRY | EVENT=\"Persistence mechanism added via registry\" | MITRE_ATT&CK=\"T1547 - Boot or Logon Autostart Execution\"",
+      "technique_id": "T1547.001",
+      "technique_name": "Registry Run Keys / Startup Folder",
+      "tactic": "Persistence",
+      "confidence": 0.8008,
+      "source": "ml",
+      "description": "Adversaries may achieve persistence by adding a program to a startup folder or referencing it with a Registry run key. Adding an entry to the \"run keys\" in the Registry or startup folder will cause the program referenced to be executed when a user logs in.(Citation: Microsoft Run Key) These programs",
+      "remediation": "Review detection and apply MITRE ATT&CK mitigations.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1547/001/",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:03:39Z | SEVERITY=INFO | SRC=10.0.0.5 | DST=45.77.12.91 | SOURCE=AUTH | EVENT=\"User login successful\" | MITRE_ATT&CK=\"N/A\"",
+      "technique_id": "BENIGN",
+      "technique_name": "Benign Activity",
+      "tactic": "None",
+      "confidence": 0.2145,
+      "source": "ml",
+      "description": "No malicious technique detected.",
+      "remediation": "",
+      "is_malicious": false,
+      "mitre_url": "",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:05:24Z | SEVERITY=INFO | SRC=10.0.0.12 | DST=185.220.101.4 | SOURCE=TASK | EVENT=\"Scheduled task created\" | MITRE_ATT&CK=\"T1053 - Scheduled Task/Job\"",
+      "technique_id": "T1053.005",
+      "technique_name": "Scheduled Task",
+      "tactic": "Persistence",
+      "confidence": 0.82,
+      "source": "regex",
+      "description": "Scheduled task creation \u00e2\u20ac\u201d common persistence and execution technique",
+      "remediation": "Audit scheduled tasks via Event ID 4698. Restrict schtasks for non-admins.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1053/005/",
+      "all_regex_hits": [
+        {
+          "rule_id": "R011",
+          "technique": "T1053.005",
+          "technique_name": "Scheduled Task",
+          "tactic": "Persistence",
+          "confidence": 0.82,
+          "description": "Scheduled task creation \u00e2\u20ac\u201d common persistence and execution technique",
+          "remediation": "Audit scheduled tasks via Event ID 4698. Restrict schtasks for non-admins."
+        }
+      ],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:05:40Z | SEVERITY=WARNING | SRC=192.168.1.44 | DST=45.77.12.91 | SOURCE=NETWORK | EVENT=\"Large data transfer detected\" | MITRE_ATT&CK=\"T1041 - Exfiltration Over C2 Channel\"",
+      "technique_id": "T1041",
+      "technique_name": "Exfiltration Over C2",
+      "tactic": "Exfiltration",
+      "confidence": 0.82,
+      "source": "regex",
+      "description": "Large outbound data transfer \u00e2\u20ac\u201d possible exfiltration",
+      "remediation": "Set DLP thresholds. Alert on outbound transfers >100MB to unknown IPs.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1041/",
+      "all_regex_hits": [
+        {
+          "rule_id": "R027",
+          "technique": "T1041",
+          "technique_name": "Exfiltration Over C2",
+          "tactic": "Exfiltration",
+          "confidence": 0.82,
+          "description": "Large outbound data transfer \u00e2\u20ac\u201d possible exfiltration",
+          "remediation": "Set DLP thresholds. Alert on outbound transfers >100MB to unknown IPs."
+        }
+      ],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:03:36Z | SEVERITY=INFO | SRC=10.0.0.12 | DST=185.220.101.4 | SOURCE=NETWORK | EVENT=\"Suspicious outbound connection established\" | MITRE_ATT&CK=\"T1071 - Application Layer Protocol\"",
+      "technique_id": "BENIGN",
+      "technique_name": "Benign Activity",
+      "tactic": "None",
+      "confidence": 0.2041,
+      "source": "ml",
+      "description": "No malicious technique detected.",
+      "remediation": "",
+      "is_malicious": false,
+      "mitre_url": "",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:05:29Z | SEVERITY=INFO | SRC=10.0.0.5 | DST=103.56.22.18 | SOURCE=TASK | EVENT=\"Scheduled task created\" | MITRE_ATT&CK=\"T1053 - Scheduled Task/Job\"",
+      "technique_id": "T1053.005",
+      "technique_name": "Scheduled Task",
+      "tactic": "Persistence",
+      "confidence": 0.82,
+      "source": "regex",
+      "description": "Scheduled task creation \u00e2\u20ac\u201d common persistence and execution technique",
+      "remediation": "Audit scheduled tasks via Event ID 4698. Restrict schtasks for non-admins.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1053/005/",
+      "all_regex_hits": [
+        {
+          "rule_id": "R011",
+          "technique": "T1053.005",
+          "technique_name": "Scheduled Task",
+          "tactic": "Persistence",
+          "confidence": 0.82,
+          "description": "Scheduled task creation \u00e2\u20ac\u201d common persistence and execution technique",
+          "remediation": "Audit scheduled tasks via Event ID 4698. Restrict schtasks for non-admins."
+        }
+      ],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:07:04Z | SEVERITY=INFO | SRC=10.0.0.5 | DST=103.56.22.18 | SOURCE=AUTH | EVENT=\"User login successful\" | MITRE_ATT&CK=\"N/A\"",
+      "technique_id": "BENIGN",
+      "technique_name": "Benign Activity",
+      "tactic": "None",
+      "confidence": 0.2145,
+      "source": "ml",
+      "description": "No malicious technique detected.",
+      "remediation": "",
+      "is_malicious": false,
+      "mitre_url": "",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:11:42Z | SEVERITY=WARNING | SRC=10.0.0.5 | DST=45.77.12.91 | SOURCE=AUTH | EVENT=\"Multiple failed login attempts detected\" | MITRE_ATT&CK=\"T1110 - Brute Force\"",
+      "technique_id": "T1110.001",
+      "technique_name": "Password Spraying",
+      "tactic": "Credential Access",
+      "confidence": 0.8,
+      "source": "regex",
+      "description": "Brute force / spray pattern detected in log",
+      "remediation": "Deploy MFA. Rate-limit auth endpoints. Block source IP.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1110/001/",
+      "all_regex_hits": [
+        {
+          "rule_id": "R007",
+          "technique": "T1110.001",
+          "technique_name": "Password Spraying",
+          "tactic": "Credential Access",
+          "confidence": 0.65,
+          "description": "Authentication failure \u00e2\u20ac\u201d possible brute force or spray",
+          "remediation": "Enable account lockout policy. Alert on >5 failures in 60s."
+        },
+        {
+          "rule_id": "R008",
+          "technique": "T1110.001",
+          "technique_name": "Password Spraying",
+          "tactic": "Credential Access",
+          "confidence": 0.8,
+          "description": "Brute force / spray pattern detected in log",
+          "remediation": "Deploy MFA. Rate-limit auth endpoints. Block source IP."
+        }
+      ],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:09:20Z | SEVERITY=WARNING | SRC=10.0.0.12 | DST=45.77.12.91 | SOURCE=AUTH | EVENT=\"Multiple failed login attempts detected\" | MITRE_ATT&CK=\"T1110 - Brute Force\"",
+      "technique_id": "T1110.001",
+      "technique_name": "Password Spraying",
+      "tactic": "Credential Access",
+      "confidence": 0.8,
+      "source": "regex",
+      "description": "Brute force / spray pattern detected in log",
+      "remediation": "Deploy MFA. Rate-limit auth endpoints. Block source IP.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1110/001/",
+      "all_regex_hits": [
+        {
+          "rule_id": "R007",
+          "technique": "T1110.001",
+          "technique_name": "Password Spraying",
+          "tactic": "Credential Access",
+          "confidence": 0.65,
+          "description": "Authentication failure \u00e2\u20ac\u201d possible brute force or spray",
+          "remediation": "Enable account lockout policy. Alert on >5 failures in 60s."
+        },
+        {
+          "rule_id": "R008",
+          "technique": "T1110.001",
+          "technique_name": "Password Spraying",
+          "tactic": "Credential Access",
+          "confidence": 0.8,
+          "description": "Brute force / spray pattern detected in log",
+          "remediation": "Deploy MFA. Rate-limit auth endpoints. Block source IP."
+        }
+      ],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:04:24Z | SEVERITY=WARNING | SRC=10.0.0.5 | DST=45.77.12.91 | SOURCE=NETWORK | EVENT=\"Large data transfer detected\" | MITRE_ATT&CK=\"T1041 - Exfiltration Over C2 Channel\"",
+      "technique_id": "T1041",
+      "technique_name": "Exfiltration Over C2",
+      "tactic": "Exfiltration",
+      "confidence": 0.82,
+      "source": "regex",
+      "description": "Large outbound data transfer \u00e2\u20ac\u201d possible exfiltration",
+      "remediation": "Set DLP thresholds. Alert on outbound transfers >100MB to unknown IPs.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1041/",
+      "all_regex_hits": [
+        {
+          "rule_id": "R027",
+          "technique": "T1041",
+          "technique_name": "Exfiltration Over C2",
+          "tactic": "Exfiltration",
+          "confidence": 0.82,
+          "description": "Large outbound data transfer \u00e2\u20ac\u201d possible exfiltration",
+          "remediation": "Set DLP thresholds. Alert on outbound transfers >100MB to unknown IPs."
+        }
+      ],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:04:36Z | SEVERITY=WARNING | SRC=192.168.1.44 | DST=185.220.101.4 | SOURCE=NETWORK | EVENT=\"Large data transfer detected\" | MITRE_ATT&CK=\"T1041 - Exfiltration Over C2 Channel\"",
+      "technique_id": "T1041",
+      "technique_name": "Exfiltration Over C2",
+      "tactic": "Exfiltration",
+      "confidence": 0.82,
+      "source": "regex",
+      "description": "Large outbound data transfer \u00e2\u20ac\u201d possible exfiltration",
+      "remediation": "Set DLP thresholds. Alert on outbound transfers >100MB to unknown IPs.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1041/",
+      "all_regex_hits": [
+        {
+          "rule_id": "R027",
+          "technique": "T1041",
+          "technique_name": "Exfiltration Over C2",
+          "tactic": "Exfiltration",
+          "confidence": 0.82,
+          "description": "Large outbound data transfer \u00e2\u20ac\u201d possible exfiltration",
+          "remediation": "Set DLP thresholds. Alert on outbound transfers >100MB to unknown IPs."
+        }
+      ],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:08:40Z | SEVERITY=INFO | SRC=10.0.0.5 | DST=45.77.12.91 | SOURCE=PROCESS | EVENT=\"PowerShell process spawned\" | MITRE_ATT&CK=\"N/A\"",
+      "technique_id": "T1059.001",
+      "technique_name": "PowerShell",
+      "tactic": "Execution",
+      "confidence": 0.9773,
+      "source": "ml",
+      "description": "Adversaries may abuse PowerShell commands and scripts for execution. PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system.(Citation: TechNet PowerShell) Adversaries can use PowerShell to perform a number of actions, including ",
+      "remediation": "Review detection and apply MITRE ATT&CK mitigations.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1059/001/",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:11:54Z | SEVERITY=ALERT | SRC=10.0.0.5 | DST=185.220.101.4 | SOURCE=REGISTRY | EVENT=\"Persistence mechanism added via registry\" | MITRE_ATT&CK=\"T1547 - Boot or Logon Autostart Execution\"",
+      "technique_id": "T1547.001",
+      "technique_name": "Registry Run Keys / Startup Folder",
+      "tactic": "Persistence",
+      "confidence": 0.8008,
+      "source": "ml",
+      "description": "Adversaries may achieve persistence by adding a program to a startup folder or referencing it with a Registry run key. Adding an entry to the \"run keys\" in the Registry or startup folder will cause the program referenced to be executed when a user logs in.(Citation: Microsoft Run Key) These programs",
+      "remediation": "Review detection and apply MITRE ATT&CK mitigations.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1547/001/",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:20:15Z | SEVERITY=INFO | SRC=10.0.0.5 | DST=45.77.12.91 | SOURCE=DNS | EVENT=\"DNS query to uncommon domain\" | MITRE_ATT&CK=\"T1071.004 - DNS\"",
+      "technique_id": "BENIGN",
+      "technique_name": "Benign Activity",
+      "tactic": "None",
+      "confidence": 0.156,
+      "source": "ml",
+      "description": "No malicious technique detected.",
+      "remediation": "",
+      "is_malicious": false,
+      "mitre_url": "",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:15:44Z | SEVERITY=INFO | SRC=10.0.0.5 | DST=103.56.22.18 | SOURCE=TASK | EVENT=\"Scheduled task created\" | MITRE_ATT&CK=\"T1053 - Scheduled Task/Job\"",
+      "technique_id": "T1053.005",
+      "technique_name": "Scheduled Task",
+      "tactic": "Persistence",
+      "confidence": 0.82,
+      "source": "regex",
+      "description": "Scheduled task creation \u00e2\u20ac\u201d common persistence and execution technique",
+      "remediation": "Audit scheduled tasks via Event ID 4698. Restrict schtasks for non-admins.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1053/005/",
+      "all_regex_hits": [
+        {
+          "rule_id": "R011",
+          "technique": "T1053.005",
+          "technique_name": "Scheduled Task",
+          "tactic": "Persistence",
+          "confidence": 0.82,
+          "description": "Scheduled task creation \u00e2\u20ac\u201d common persistence and execution technique",
+          "remediation": "Audit scheduled tasks via Event ID 4698. Restrict schtasks for non-admins."
+        }
+      ],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:09:04Z | SEVERITY=WARNING | SRC=10.0.0.12 | DST=103.56.22.18 | SOURCE=AUTH | EVENT=\"Multiple failed login attempts detected\" | MITRE_ATT&CK=\"T1110 - Brute Force\"",
+      "technique_id": "T1110.001",
+      "technique_name": "Password Spraying",
+      "tactic": "Credential Access",
+      "confidence": 0.8,
+      "source": "regex",
+      "description": "Brute force / spray pattern detected in log",
+      "remediation": "Deploy MFA. Rate-limit auth endpoints. Block source IP.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1110/001/",
+      "all_regex_hits": [
+        {
+          "rule_id": "R007",
+          "technique": "T1110.001",
+          "technique_name": "Password Spraying",
+          "tactic": "Credential Access",
+          "confidence": 0.65,
+          "description": "Authentication failure \u00e2\u20ac\u201d possible brute force or spray",
+          "remediation": "Enable account lockout policy. Alert on >5 failures in 60s."
+        },
+        {
+          "rule_id": "R008",
+          "technique": "T1110.001",
+          "technique_name": "Password Spraying",
+          "tactic": "Credential Access",
+          "confidence": 0.8,
+          "description": "Brute force / spray pattern detected in log",
+          "remediation": "Deploy MFA. Rate-limit auth endpoints. Block source IP."
+        }
+      ],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:07:12Z | SEVERITY=INFO | SRC=192.168.1.44 | DST=185.220.101.4 | SOURCE=NETWORK | EVENT=\"Suspicious outbound connection established\" | MITRE_ATT&CK=\"T1071 - Application Layer Protocol\"",
+      "technique_id": "BENIGN",
+      "technique_name": "Benign Activity",
+      "tactic": "None",
+      "confidence": 0.2041,
+      "source": "ml",
+      "description": "No malicious technique detected.",
+      "remediation": "",
+      "is_malicious": false,
+      "mitre_url": "",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:25:39Z | SEVERITY=INFO | SRC=192.168.1.44 | DST=103.56.22.18 | SOURCE=TASK | EVENT=\"Scheduled task created\" | MITRE_ATT&CK=\"T1053 - Scheduled Task/Job\"",
+      "technique_id": "T1053.005",
+      "technique_name": "Scheduled Task",
+      "tactic": "Persistence",
+      "confidence": 0.82,
+      "source": "regex",
+      "description": "Scheduled task creation \u00e2\u20ac\u201d common persistence and execution technique",
+      "remediation": "Audit scheduled tasks via Event ID 4698. Restrict schtasks for non-admins.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1053/005/",
+      "all_regex_hits": [
+        {
+          "rule_id": "R011",
+          "technique": "T1053.005",
+          "technique_name": "Scheduled Task",
+          "tactic": "Persistence",
+          "confidence": 0.82,
+          "description": "Scheduled task creation \u00e2\u20ac\u201d common persistence and execution technique",
+          "remediation": "Audit scheduled tasks via Event ID 4698. Restrict schtasks for non-admins."
+        }
+      ],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:06:40Z | SEVERITY=INFO | SRC=10.0.0.5 | DST=45.77.12.91 | SOURCE=TASK | EVENT=\"Scheduled task created\" | MITRE_ATT&CK=\"T1053 - Scheduled Task/Job\"",
+      "technique_id": "T1053.005",
+      "technique_name": "Scheduled Task",
+      "tactic": "Persistence",
+      "confidence": 0.82,
+      "source": "regex",
+      "description": "Scheduled task creation \u00e2\u20ac\u201d common persistence and execution technique",
+      "remediation": "Audit scheduled tasks via Event ID 4698. Restrict schtasks for non-admins.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1053/005/",
+      "all_regex_hits": [
+        {
+          "rule_id": "R011",
+          "technique": "T1053.005",
+          "technique_name": "Scheduled Task",
+          "tactic": "Persistence",
+          "confidence": 0.82,
+          "description": "Scheduled task creation \u00e2\u20ac\u201d common persistence and execution technique",
+          "remediation": "Audit scheduled tasks via Event ID 4698. Restrict schtasks for non-admins."
+        }
+      ],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:23:27Z | SEVERITY=INFO | SRC=10.0.0.5 | DST=103.56.22.18 | SOURCE=NETWORK | EVENT=\"Suspicious outbound connection established\" | MITRE_ATT&CK=\"T1071 - Application Layer Protocol\"",
+      "technique_id": "BENIGN",
+      "technique_name": "Benign Activity",
+      "tactic": "None",
+      "confidence": 0.2041,
+      "source": "ml",
+      "description": "No malicious technique detected.",
+      "remediation": "",
+      "is_malicious": false,
+      "mitre_url": "",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:20:10Z | SEVERITY=INFO | SRC=10.0.0.12 | DST=185.220.101.4 | SOURCE=NETWORK | EVENT=\"Suspicious outbound connection established\" | MITRE_ATT&CK=\"T1071 - Application Layer Protocol\"",
+      "technique_id": "BENIGN",
+      "technique_name": "Benign Activity",
+      "tactic": "None",
+      "confidence": 0.2041,
+      "source": "ml",
+      "description": "No malicious technique detected.",
+      "remediation": "",
+      "is_malicious": false,
+      "mitre_url": "",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:13:02Z | SEVERITY=INFO | SRC=10.0.0.5 | DST=45.77.12.91 | SOURCE=AUTH | EVENT=\"User login successful\" | MITRE_ATT&CK=\"N/A\"",
+      "technique_id": "BENIGN",
+      "technique_name": "Benign Activity",
+      "tactic": "None",
+      "confidence": 0.2145,
+      "source": "ml",
+      "description": "No malicious technique detected.",
+      "remediation": "",
+      "is_malicious": false,
+      "mitre_url": "",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:16:24Z | SEVERITY=INFO | SRC=192.168.1.44 | DST=45.77.12.91 | SOURCE=AUTH | EVENT=\"User login successful\" | MITRE_ATT&CK=\"N/A\"",
+      "technique_id": "BENIGN",
+      "technique_name": "Benign Activity",
+      "tactic": "None",
+      "confidence": 0.2145,
+      "source": "ml",
+      "description": "No malicious technique detected.",
+      "remediation": "",
+      "is_malicious": false,
+      "mitre_url": "",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:25:25Z | SEVERITY=ALERT | SRC=10.0.0.5 | DST=185.220.101.4 | SOURCE=PROCESS | EVENT=\"Encoded PowerShell command detected\" | MITRE_ATT&CK=\"T1059.001 - PowerShell\"",
+      "technique_id": "BENIGN",
+      "technique_name": "Benign Activity",
+      "tactic": "None",
+      "confidence": 0.3704,
+      "source": "ml",
+      "description": "No malicious technique detected.",
+      "remediation": "",
+      "is_malicious": false,
+      "mitre_url": "",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:23:50Z | SEVERITY=WARNING | SRC=10.0.0.5 | DST=103.56.22.18 | SOURCE=AUTH | EVENT=\"Multiple failed login attempts detected\" | MITRE_ATT&CK=\"T1110 - Brute Force\"",
+      "technique_id": "T1110.001",
+      "technique_name": "Password Spraying",
+      "tactic": "Credential Access",
+      "confidence": 0.8,
+      "source": "regex",
+      "description": "Brute force / spray pattern detected in log",
+      "remediation": "Deploy MFA. Rate-limit auth endpoints. Block source IP.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1110/001/",
+      "all_regex_hits": [
+        {
+          "rule_id": "R007",
+          "technique": "T1110.001",
+          "technique_name": "Password Spraying",
+          "tactic": "Credential Access",
+          "confidence": 0.65,
+          "description": "Authentication failure \u00e2\u20ac\u201d possible brute force or spray",
+          "remediation": "Enable account lockout policy. Alert on >5 failures in 60s."
+        },
+        {
+          "rule_id": "R008",
+          "technique": "T1110.001",
+          "technique_name": "Password Spraying",
+          "tactic": "Credential Access",
+          "confidence": 0.8,
+          "description": "Brute force / spray pattern detected in log",
+          "remediation": "Deploy MFA. Rate-limit auth endpoints. Block source IP."
+        }
+      ],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:25:39Z | SEVERITY=INFO | SRC=192.168.1.44 | DST=45.77.12.91 | SOURCE=TASK | EVENT=\"Scheduled task created\" | MITRE_ATT&CK=\"T1053 - Scheduled Task/Job\"",
+      "technique_id": "T1053.005",
+      "technique_name": "Scheduled Task",
+      "tactic": "Persistence",
+      "confidence": 0.82,
+      "source": "regex",
+      "description": "Scheduled task creation \u00e2\u20ac\u201d common persistence and execution technique",
+      "remediation": "Audit scheduled tasks via Event ID 4698. Restrict schtasks for non-admins.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1053/005/",
+      "all_regex_hits": [
+        {
+          "rule_id": "R011",
+          "technique": "T1053.005",
+          "technique_name": "Scheduled Task",
+          "tactic": "Persistence",
+          "confidence": 0.82,
+          "description": "Scheduled task creation \u00e2\u20ac\u201d common persistence and execution technique",
+          "remediation": "Audit scheduled tasks via Event ID 4698. Restrict schtasks for non-admins."
+        }
+      ],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:25:12Z | SEVERITY=INFO | SRC=192.168.1.44 | DST=103.56.22.18 | SOURCE=TASK | EVENT=\"Scheduled task created\" | MITRE_ATT&CK=\"T1053 - Scheduled Task/Job\"",
+      "technique_id": "T1053.005",
+      "technique_name": "Scheduled Task",
+      "tactic": "Persistence",
+      "confidence": 0.82,
+      "source": "regex",
+      "description": "Scheduled task creation \u00e2\u20ac\u201d common persistence and execution technique",
+      "remediation": "Audit scheduled tasks via Event ID 4698. Restrict schtasks for non-admins.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1053/005/",
+      "all_regex_hits": [
+        {
+          "rule_id": "R011",
+          "technique": "T1053.005",
+          "technique_name": "Scheduled Task",
+          "tactic": "Persistence",
+          "confidence": 0.82,
+          "description": "Scheduled task creation \u00e2\u20ac\u201d common persistence and execution technique",
+          "remediation": "Audit scheduled tasks via Event ID 4698. Restrict schtasks for non-admins."
+        }
+      ],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:43:01Z | SEVERITY=INFO | SRC=10.0.0.12 | DST=185.220.101.4 | SOURCE=NETWORK | EVENT=\"Suspicious outbound connection established\" | MITRE_ATT&CK=\"T1071 - Application Layer Protocol\"",
+      "technique_id": "BENIGN",
+      "technique_name": "Benign Activity",
+      "tactic": "None",
+      "confidence": 0.2041,
+      "source": "ml",
+      "description": "No malicious technique detected.",
+      "remediation": "",
+      "is_malicious": false,
+      "mitre_url": "",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:29:00Z | SEVERITY=INFO | SRC=10.0.0.12 | DST=103.56.22.18 | SOURCE=NETWORK | EVENT=\"Suspicious outbound connection established\" | MITRE_ATT&CK=\"T1071 - Application Layer Protocol\"",
+      "technique_id": "BENIGN",
+      "technique_name": "Benign Activity",
+      "tactic": "None",
+      "confidence": 0.2041,
+      "source": "ml",
+      "description": "No malicious technique detected.",
+      "remediation": "",
+      "is_malicious": false,
+      "mitre_url": "",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:33:04Z | SEVERITY=ALERT | SRC=10.0.0.12 | DST=45.77.12.91 | SOURCE=EDR | EVENT=\"Possible credential dumping behavior\" | MITRE_ATT&CK=\"T1003 - OS Credential Dumping\"",
+      "technique_id": "T1003.001",
+      "technique_name": "LSASS Memory",
+      "tactic": "Credential Access",
+      "confidence": 0.7756,
+      "source": "ml",
+      "description": "Adversaries may attempt to access credential material stored in the process memory of the Local Security Authority Subsystem Service (LSASS). After a user logs on, the system generates and stores a variety of credential materials in LSASS process memory. These credential materials can be harvested b",
+      "remediation": "Review detection and apply MITRE ATT&CK mitigations.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1003/001/",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:22:24Z | SEVERITY=INFO | SRC=10.0.0.12 | DST=103.56.22.18 | SOURCE=NETWORK | EVENT=\"Suspicious outbound connection established\" | MITRE_ATT&CK=\"T1071 - Application Layer Protocol\"",
+      "technique_id": "BENIGN",
+      "technique_name": "Benign Activity",
+      "tactic": "None",
+      "confidence": 0.2041,
+      "source": "ml",
+      "description": "No malicious technique detected.",
+      "remediation": "",
+      "is_malicious": false,
+      "mitre_url": "",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:23:39Z | SEVERITY=INFO | SRC=10.0.0.5 | DST=185.220.101.4 | SOURCE=PROCESS | EVENT=\"PowerShell process spawned\" | MITRE_ATT&CK=\"N/A\"",
+      "technique_id": "T1059.001",
+      "technique_name": "PowerShell",
+      "tactic": "Execution",
+      "confidence": 0.9773,
+      "source": "ml",
+      "description": "Adversaries may abuse PowerShell commands and scripts for execution. PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system.(Citation: TechNet PowerShell) Adversaries can use PowerShell to perform a number of actions, including ",
+      "remediation": "Review detection and apply MITRE ATT&CK mitigations.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1059/001/",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:34:34Z | SEVERITY=INFO | SRC=10.0.0.12 | DST=185.220.101.4 | SOURCE=TASK | EVENT=\"Scheduled task created\" | MITRE_ATT&CK=\"T1053 - Scheduled Task/Job\"",
+      "technique_id": "T1053.005",
+      "technique_name": "Scheduled Task",
+      "tactic": "Persistence",
+      "confidence": 0.82,
+      "source": "regex",
+      "description": "Scheduled task creation \u00e2\u20ac\u201d common persistence and execution technique",
+      "remediation": "Audit scheduled tasks via Event ID 4698. Restrict schtasks for non-admins.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1053/005/",
+      "all_regex_hits": [
+        {
+          "rule_id": "R011",
+          "technique": "T1053.005",
+          "technique_name": "Scheduled Task",
+          "tactic": "Persistence",
+          "confidence": 0.82,
+          "description": "Scheduled task creation \u00e2\u20ac\u201d common persistence and execution technique",
+          "remediation": "Audit scheduled tasks via Event ID 4698. Restrict schtasks for non-admins."
+        }
+      ],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:16:20Z | SEVERITY=INFO | SRC=10.0.0.5 | DST=45.77.12.91 | SOURCE=AUTH | EVENT=\"User login successful\" | MITRE_ATT&CK=\"N/A\"",
+      "technique_id": "BENIGN",
+      "technique_name": "Benign Activity",
+      "tactic": "None",
+      "confidence": 0.2145,
+      "source": "ml",
+      "description": "No malicious technique detected.",
+      "remediation": "",
+      "is_malicious": false,
+      "mitre_url": "",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:53:24Z | SEVERITY=ALERT | SRC=10.0.0.5 | DST=45.77.12.91 | SOURCE=EDR | EVENT=\"Possible credential dumping behavior\" | MITRE_ATT&CK=\"T1003 - OS Credential Dumping\"",
+      "technique_id": "T1003.001",
+      "technique_name": "LSASS Memory",
+      "tactic": "Credential Access",
+      "confidence": 0.7746,
+      "source": "ml",
+      "description": "Adversaries may attempt to access credential material stored in the process memory of the Local Security Authority Subsystem Service (LSASS). After a user logs on, the system generates and stores a variety of credential materials in LSASS process memory. These credential materials can be harvested b",
+      "remediation": "Review detection and apply MITRE ATT&CK mitigations.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1003/001/",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:40:42Z | SEVERITY=INFO | SRC=192.168.1.44 | DST=45.77.12.91 | SOURCE=TASK | EVENT=\"Scheduled task created\" | MITRE_ATT&CK=\"T1053 - Scheduled Task/Job\"",
+      "technique_id": "T1053.005",
+      "technique_name": "Scheduled Task",
+      "tactic": "Persistence",
+      "confidence": 0.82,
+      "source": "regex",
+      "description": "Scheduled task creation \u00e2\u20ac\u201d common persistence and execution technique",
+      "remediation": "Audit scheduled tasks via Event ID 4698. Restrict schtasks for non-admins.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1053/005/",
+      "all_regex_hits": [
+        {
+          "rule_id": "R011",
+          "technique": "T1053.005",
+          "technique_name": "Scheduled Task",
+          "tactic": "Persistence",
+          "confidence": 0.82,
+          "description": "Scheduled task creation \u00e2\u20ac\u201d common persistence and execution technique",
+          "remediation": "Audit scheduled tasks via Event ID 4698. Restrict schtasks for non-admins."
+        }
+      ],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:43:04Z | SEVERITY=ALERT | SRC=10.0.0.12 | DST=185.220.101.4 | SOURCE=REGISTRY | EVENT=\"Persistence mechanism added via registry\" | MITRE_ATT&CK=\"T1547 - Boot or Logon Autostart Execution\"",
+      "technique_id": "T1547.001",
+      "technique_name": "Registry Run Keys / Startup Folder",
+      "tactic": "Persistence",
+      "confidence": 0.8008,
+      "source": "ml",
+      "description": "Adversaries may achieve persistence by adding a program to a startup folder or referencing it with a Registry run key. Adding an entry to the \"run keys\" in the Registry or startup folder will cause the program referenced to be executed when a user logs in.(Citation: Microsoft Run Key) These programs",
+      "remediation": "Review detection and apply MITRE ATT&CK mitigations.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1547/001/",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:31:51Z | SEVERITY=ALERT | SRC=10.0.0.12 | DST=103.56.22.18 | SOURCE=EDR | EVENT=\"Possible credential dumping behavior\" | MITRE_ATT&CK=\"T1003 - OS Credential Dumping\"",
+      "technique_id": "T1003.001",
+      "technique_name": "LSASS Memory",
+      "tactic": "Credential Access",
+      "confidence": 0.7746,
+      "source": "ml",
+      "description": "Adversaries may attempt to access credential material stored in the process memory of the Local Security Authority Subsystem Service (LSASS). After a user logs on, the system generates and stores a variety of credential materials in LSASS process memory. These credential materials can be harvested b",
+      "remediation": "Review detection and apply MITRE ATT&CK mitigations.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1003/001/",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:32:00Z | SEVERITY=ALERT | SRC=10.0.0.12 | DST=103.56.22.18 | SOURCE=PROCESS | EVENT=\"Encoded PowerShell command detected\" | MITRE_ATT&CK=\"T1059.001 - PowerShell\"",
+      "technique_id": "BENIGN",
+      "technique_name": "Benign Activity",
+      "tactic": "None",
+      "confidence": 0.3704,
+      "source": "ml",
+      "description": "No malicious technique detected.",
+      "remediation": "",
+      "is_malicious": false,
+      "mitre_url": "",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:47:09Z | SEVERITY=WARNING | SRC=10.0.0.12 | DST=185.220.101.4 | SOURCE=NETWORK | EVENT=\"Large data transfer detected\" | MITRE_ATT&CK=\"T1041 - Exfiltration Over C2 Channel\"",
+      "technique_id": "T1041",
+      "technique_name": "Exfiltration Over C2",
+      "tactic": "Exfiltration",
+      "confidence": 0.82,
+      "source": "regex",
+      "description": "Large outbound data transfer \u00e2\u20ac\u201d possible exfiltration",
+      "remediation": "Set DLP thresholds. Alert on outbound transfers >100MB to unknown IPs.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1041/",
+      "all_regex_hits": [
+        {
+          "rule_id": "R027",
+          "technique": "T1041",
+          "technique_name": "Exfiltration Over C2",
+          "tactic": "Exfiltration",
+          "confidence": 0.82,
+          "description": "Large outbound data transfer \u00e2\u20ac\u201d possible exfiltration",
+          "remediation": "Set DLP thresholds. Alert on outbound transfers >100MB to unknown IPs."
+        }
+      ],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:27:18Z | SEVERITY=ALERT | SRC=192.168.1.44 | DST=45.77.12.91 | SOURCE=EDR | EVENT=\"Possible credential dumping behavior\" | MITRE_ATT&CK=\"T1003 - OS Credential Dumping\"",
+      "technique_id": "T1003.001",
+      "technique_name": "LSASS Memory",
+      "tactic": "Credential Access",
+      "confidence": 0.7756,
+      "source": "ml",
+      "description": "Adversaries may attempt to access credential material stored in the process memory of the Local Security Authority Subsystem Service (LSASS). After a user logs on, the system generates and stores a variety of credential materials in LSASS process memory. These credential materials can be harvested b",
+      "remediation": "Review detection and apply MITRE ATT&CK mitigations.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1003/001/",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:29:23Z | SEVERITY=INFO | SRC=10.0.0.12 | DST=45.77.12.91 | SOURCE=DNS | EVENT=\"DNS query to uncommon domain\" | MITRE_ATT&CK=\"T1071.004 - DNS\"",
+      "technique_id": "BENIGN",
+      "technique_name": "Benign Activity",
+      "tactic": "None",
+      "confidence": 0.156,
+      "source": "ml",
+      "description": "No malicious technique detected.",
+      "remediation": "",
+      "is_malicious": false,
+      "mitre_url": "",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:35:56Z | SEVERITY=ALERT | SRC=192.168.1.44 | DST=45.77.12.91 | SOURCE=EDR | EVENT=\"Possible credential dumping behavior\" | MITRE_ATT&CK=\"T1003 - OS Credential Dumping\"",
+      "technique_id": "T1003.001",
+      "technique_name": "LSASS Memory",
+      "tactic": "Credential Access",
+      "confidence": 0.7756,
+      "source": "ml",
+      "description": "Adversaries may attempt to access credential material stored in the process memory of the Local Security Authority Subsystem Service (LSASS). After a user logs on, the system generates and stores a variety of credential materials in LSASS process memory. These credential materials can be harvested b",
+      "remediation": "Review detection and apply MITRE ATT&CK mitigations.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1003/001/",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:31:30Z | SEVERITY=INFO | SRC=192.168.1.44 | DST=103.56.22.18 | SOURCE=DNS | EVENT=\"DNS query to uncommon domain\" | MITRE_ATT&CK=\"T1071.004 - DNS\"",
+      "technique_id": "BENIGN",
+      "technique_name": "Benign Activity",
+      "tactic": "None",
+      "confidence": 0.156,
+      "source": "ml",
+      "description": "No malicious technique detected.",
+      "remediation": "",
+      "is_malicious": false,
+      "mitre_url": "",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:26:50Z | SEVERITY=WARNING | SRC=10.0.0.12 | DST=185.220.101.4 | SOURCE=NETWORK | EVENT=\"Large data transfer detected\" | MITRE_ATT&CK=\"T1041 - Exfiltration Over C2 Channel\"",
+      "technique_id": "T1041",
+      "technique_name": "Exfiltration Over C2",
+      "tactic": "Exfiltration",
+      "confidence": 0.82,
+      "source": "regex",
+      "description": "Large outbound data transfer \u00e2\u20ac\u201d possible exfiltration",
+      "remediation": "Set DLP thresholds. Alert on outbound transfers >100MB to unknown IPs.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1041/",
+      "all_regex_hits": [
+        {
+          "rule_id": "R027",
+          "technique": "T1041",
+          "technique_name": "Exfiltration Over C2",
+          "tactic": "Exfiltration",
+          "confidence": 0.82,
+          "description": "Large outbound data transfer \u00e2\u20ac\u201d possible exfiltration",
+          "remediation": "Set DLP thresholds. Alert on outbound transfers >100MB to unknown IPs."
+        }
+      ],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:41:31Z | SEVERITY=ALERT | SRC=192.168.1.44 | DST=45.77.12.91 | SOURCE=EDR | EVENT=\"Possible credential dumping behavior\" | MITRE_ATT&CK=\"T1003 - OS Credential Dumping\"",
+      "technique_id": "T1003.001",
+      "technique_name": "LSASS Memory",
+      "tactic": "Credential Access",
+      "confidence": 0.7756,
+      "source": "ml",
+      "description": "Adversaries may attempt to access credential material stored in the process memory of the Local Security Authority Subsystem Service (LSASS). After a user logs on, the system generates and stores a variety of credential materials in LSASS process memory. These credential materials can be harvested b",
+      "remediation": "Review detection and apply MITRE ATT&CK mitigations.",
+      "is_malicious": true,
+      "mitre_url": "https://attack.mitre.org/techniques/T1003/001/",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T11:02:24Z | SEVERITY=ALERT | SRC=10.0.0.5 | DST=185.220.101.4 | SOURCE=PROCESS | EVENT=\"Encoded PowerShell command detected\" | MITRE_ATT&CK=\"T1059.001 - PowerShell\"",
+      "technique_id": "BENIGN",
+      "technique_name": "Benign Activity",
+      "tactic": "None",
+      "confidence": 0.3704,
+      "source": "ml",
+      "description": "No malicious technique detected.",
+      "remediation": "",
+      "is_malicious": false,
+      "mitre_url": "",
+      "all_regex_hits": [],
+      "se_analysis": null
+    },
+    {
+      "log_line": "2026-05-07T10:51:27Z | SEVERITY=INFO | SRC=10.0.0.5 | DST=103.56.22.18 | SOURCE=AUTH | EVENT=\"User login successful\" | MITRE_ATT&CK=\"N/A\"",
+      "technique_id": "BENIGN",
+      "technique_name": "Benign Activity",
+      "tactic": "None",
+      "confidence": 0.2145,
+      "source": "ml",
+      "description": "No malicious technique detected.",
+      "remediation": "",
+      "is_malicious": false,
+      "mitre_url": "",
+      "all_regex_hits": [],
+      "se_analysis": null
+    }
+  ]
+}
