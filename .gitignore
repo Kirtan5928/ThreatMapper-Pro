@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+.DS_Store
+
+# MITRE ATT&CK STIX bundle (~47 MB) — run: python download_stix.py
+enterprise-attack.json
+*.part
+
+# Generated exports from the dashboard
+reports/
+
+# Secrets
+.env

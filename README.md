@@ -2,7 +2,7 @@
 
 **Automated MITRE ATT&CK Detection | ML + Regex + LLM | v2.0**
 
-A 3-stage security log analysis pipeline that classifies log lines to MITRE ATT&CK technique IDs, enriches detections with live STIX threat intelligence, and generates SOC-readable narrative summaries via a local LLM.
+A 3-stage security log analysis pipeline that classifies log lines to MITRE ATT&CK technique IDs, enriches detections with MITRE ATT&CK STIX data, and generates SOC-readable narrative summaries via a local LLM.
 
 ---
 
@@ -14,18 +14,18 @@ Log Input (.log / .txt / paste)
         ▼
 ┌───────────────────┐
 │   01  REGEX GATE  │  50 hand-crafted rules across 20+ ATT&CK techniques
-│   Fast pre-filter │  Eliminates benign lines before ML inference
+│  High precision   │  A rule match is reported directly
 └────────┬──────────┘
-         │ matched lines only
+         │ unmatched lines
          ▼
 ┌───────────────────┐
-│  02  ML SCORER    │  XGBoost classifier
-│  XGBoost 99.44%   │  TF-IDF (ngram 1–3), balanced class weights
+│  02  ML SCORER    │  XGBoost classifier (catches patterns no rule covers)
+│  XGBoost + TF-IDF │  TF-IDF (ngram 1–3), balanced class weights
 └────────┬──────────┘  16-class output (15 techniques + BENIGN)
          │
          ▼
 ┌───────────────────┐
-│ 03  MITRE + SE    │  Live STIX enterprise-attack.json (~47MB)
+│ 03  MITRE + SE    │  MITRE STIX enterprise-attack.json (~47MB, downloaded)
 │  ATT&CK Enricher  │  Technique metadata, tactic, remediation guidance
 └────────┬──────────┘  SE Shield hook for social engineering detection
          │
@@ -86,7 +86,9 @@ Validated regex gate on [HDFS public log dataset](https://github.com/logpai/logh
 - R039: `responder` pattern matching `PacketResponder` in Hadoop logs → tightened to `responder\.py` and `impacket.*responder`
 - R007: bare `4625` matching numeric block IDs → tightened to `eventid.*4625`
 
-This confirms the pipeline correctly passes non-Windows-security logs at the gate stage with zero false positives.
+This confirms the regex gate passes non-Windows-security logs without false alarms.
+
+> **Scope of this test:** the HDFS logs contain no attacks, so it measures false alarms only, not detection. The two rules were also tightened using these same 2,000 lines. A detection test on real, labelled attack logs (for example the public Security Datasets / Mordor recordings) is the planned next step.
 
 ---
 
@@ -116,7 +118,7 @@ This confirms the pipeline correctly passes non-Windows-security logs at the gat
 
 ### Prerequisites
 
-- Python 3.10+
+- Python 3.12+
 - [Ollama](https://ollama.ai) installed and running locally
 - Qwen3:1.7b model pulled
 
@@ -127,8 +129,8 @@ ollama pull qwen3:1.7b
 ### Install dependencies
 
 ```bash
-git clone https://github.com/Kirtan5928/MITRE-Attack-Mapping
-cd MITRE-Attack-Mapping
+git clone https://github.com/Kirtan5928/ThreatMapper-Pro
+cd ThreatMapper-Pro
 pip install -r requirements.txt
 ```
 
@@ -138,7 +140,9 @@ pip install -r requirements.txt
 python download_stix.py
 ```
 
-This downloads `enterprise-attack.json` (~47MB) from MITRE's official STIX repository.
+This downloads `enterprise-attack.json` (~47MB) from MITRE's official CTI repository (github.com/mitre/cti). The file is not stored in this repository.
+
+MITRE occasionally revokes technique IDs when it merges techniques (for example T1070.001 and T1562.001 in recent releases). The mapper follows MITRE's `revoked-by` links, so older IDs used by the rules and training labels still resolve to the current technique's name, tactic and page.
 
 ### Run the dashboard
 
@@ -172,22 +176,29 @@ python evaluate_hdfs.py
 ```
 threatmapper-pro/
 ├── app.py                      # Streamlit dashboard
+├── download_stix.py            # Fetches MITRE ATT&CK STIX data
 ├── train_scorer.py             # XGBoost training + evaluation
 ├── generate_logs.py            # Synthetic corpus generator
 ├── evaluate_hdfs.py            # OOD validation on real logs
+├── reporter.py                 # JSON / CSV / ATT&CK Navigator exports
+├── test_*.py                   # Quick manual checks for each stage
 ├── core/
-│   ├── regex_gate.py           # Stage 1: regex pre-filter
+│   ├── pipeline.py             # Runs the stages for one log line
+│   ├── regex_gate.py           # Stage 1: regex rules
 │   ├── ml_scorer.py            # Stage 2: XGBoost inference
-│   ├── mitre_enricher.py       # Stage 3: STIX enrichment
+│   ├── mitre_mapper.py         # Stage 3: STIX enrichment
+│   ├── se_hook.py              # SE Shield integration
+│   ├── narrator.py             # Stage 4: local LLM summaries
 │   └── preprocessor.py         # Log normalization
 ├── rules/
 │   └── patterns.json           # 50 regex rules across 20+ techniques
 ├── models/
 │   └── xgb_scorer.pkl          # Trained XGBoost model
 ├── data/
+│   ├── hdfs_2k.log             # Real Hadoop logs for OOD validation
 │   └── synthetic_logs/
 │       └── logs.csv            # Generated training corpus
-└── reports/                    # JSON/CSV threat intel exports
+└── reports/                    # Dashboard exports (created on first export, not committed)
 ```
 
 ---
@@ -203,10 +214,10 @@ threatmapper-pro/
 ## Tech Stack
 
 - **ML:** XGBoost, Scikit-learn, TF-IDF (ngram 1–3)
-- **Threat Intel:** MITRE ATT&CK STIX v14, enterprise-attack.json
+- **Threat Intel:** MITRE ATT&CK Enterprise (STIX 2.0 bundle from github.com/mitre/cti)
 - **LLM:** Qwen3:1.7b via Ollama (fully local)
 - **Dashboard:** Streamlit
-- **Language:** Python 3.10+
+- **Language:** Python 3.12+
 
 ---
 
