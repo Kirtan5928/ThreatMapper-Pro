@@ -1,0 +1,7 @@
+streamlit>=1.40
+pandas>=2.2
+numpy>=1.26
+scikit-learn==1.8.0   # models/xgb_scorer.pkl was saved with this version
+xgboost>=3.0
+matplotlib>=3.8
+requests>=2.31
